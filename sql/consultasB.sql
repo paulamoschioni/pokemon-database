@@ -1,0 +1,193 @@
+-- --------- PARTE A ------------- -- 
+-- CONSULTA 01:
+SELECT	e.nome,
+		e.id_regiao AS origem_especie
+		
+FROM especie e
+WHERE e.raridade = 'LENDARIA'
+ORDER BY e.nome ASC;
+
+
+-- CONSULTA 02:
+SELECT	g.nome AS nome_golpe,
+		g.poder,
+		g.precisao
+
+FROM golpe g
+WHERE g.poder BETWEEN 80 AND 120
+AND g.categoria = 'ESPECIAL'
+ORDER BY g.poder DESC, g.nome ASC;
+
+
+-- CONSULTA 03:
+SELECT	t.nome AS tornenio,
+		t.data_inicio,
+		t.data_fim,
+		t.premiacao
+
+FROM torneio t
+WHERE t.data_inicio >= '2026-01-01'
+  AND t.premiacao > 12000
+ORDER BY t.premiacao DESC;
+
+
+-- CONSULTA 04:
+SELECT	p.id_pokemon AS identificador,
+		p.apelido,
+		p.nivel,
+		p.experiencia
+
+FROM pokemon p
+WHERE p.nivel = 100 
+   OR p.experiencia > 188000
+ORDER BY p.nivel DESC, p.experiencia DESC;
+
+
+-- CONSULTA 05
+SELECT	b.id_batalha AS identificador_batalha,
+		t.nome AS torneio,
+		b.data_hora,
+		b.duracao_segundos
+
+FROM batalha b
+JOIN torneio t ON t.id_torneio = b.id_torneio
+WHERE b.fase = 'FINAL'
+  AND b.situacao = 'CONCLUIDA'
+  AND b.duracao_segundos BETWEEN 600 AND 900
+ORDER BY b.duracao_segundos DESC;
+
+
+-- CONSULTA 06
+SELECT	g.id_golpe AS identificador,
+		g.categoria,
+		g.poder,
+		g.precisao
+
+FROM golpe g
+WHERE NOT g.categoria = 'STATUS'
+  AND g.precisao < 70
+ORDER BY g.precisao ASC;
+
+
+-- CONSULTA 07
+SELECT *
+
+FROM treinador t
+WHERE t.data_cadastro >= '2024-03-01'
+  AND t.data_cadastro < '2024-04-01'
+ORDER BY t.data_cadastro, t.nome;
+
+-- --------- PARTE B ------------- -- 
+-- CONSULTA 08
+SELECT  COUNT(*)      AS total_pokemons,  
+        MAX(p.nivel)  AS nivel_max,       
+        MIN(p.nivel)  AS nivel_min,       
+        AVG(p.nivel)  AS nivel_medio      
+FROM pokemon p;                           
+
+
+-- CONSULTA 09
+SELECT COUNT(*) AS qtd_master_ball
+FROM captura c
+WHERE c.metodo = 'MASTER_BALL'
+  AND c.data_captura >= '2026-01-01';
+
+
+-- CONSULTA 10
+SELECT	COUNT(*) AS qtde_torneios,
+		SUM(t.premiacao) AS soma_premiacoes,
+		MAX(t.premiacao) AS premiacao_max,
+		MIN(t.premiacao) AS premiacao_min,
+		AVG(t.premiacao) AS media_premiacoes
+
+FROM torneio t
+WHERE t.data_fim >= '2025-01-01' 
+  AND t.data_fim <'2026-01-01'
+
+
+
+-- CONSULTA 11
+SELECT	COUNT(*) AS qtde_eventos,
+		SUM(e.dano) AS soma_danos,
+		AVG(e.dano) AS dano_medio,
+		MAX(e.dano) AS dano_maximo
+
+FROM evento_batalha e
+WHERE e.foi_critico = 'TRUE';
+
+
+-- CONSULTA 12
+SELECT DISTINCT c.metodo 
+
+FROM captura c
+WHERE c.id_regiao = 1
+  AND c.data_captura >= '2026-01-01'
+ORDER BY c.metodo;
+
+
+-- -------- PARTE C -------- -- 
+-- CONSULTA 13
+SELECT	e.raridade,
+		COUNT(e.raridade)
+
+FROM especie e
+GROUP BY e.raridade
+ORDER BY COUNT(e.raridade) DESC;
+
+
+-- CONSULTA 14
+SELECT	g.categoria,
+		COUNT(g.categoria) AS qtde_golpes,
+		AVG(g.poder) AS poder_medio,
+		MAX(g.poder) AS poder_maximo
+		
+FROM golpe g
+WHERE g.poder > 0
+GROUP BY g.categoria
+
+
+-- CONSULTA 15
+SELECT	c.id_regiao,
+		COUNT(c.id_regiao) AS qtde_capturas
+		
+FROM captura c
+WHERE c.data_captura >= '2025-01-01'
+  AND c.data_captura < '2026-01-01'
+GROUP BY c.id_regiao
+HAVING COUNT(c.id_regiao) > 157;
+
+
+-- CONSULTA 16
+SET search_path TO liga_pokemon;
+
+SELECT  b.situacao,                          
+        COUNT(*) AS qtde_batalhas,  
+        AVG(b.duracao) AS duracao_media  
+FROM batalha b
+GROUP BY b.situacao;           
+
+
+-- CONSULTA 17
+SELECT	p.id_treinador AS treinador,
+		COUNT(p.id_treinador) AS qtde_pokemons,
+		AVG(p.nivel) AS nivel_medio
+
+FROM pokemon p
+GROUP BY p.id_treinador
+HAVING AVG(p.nivel) > 50
+ORDER BY AVG(p.nivel) DESC;
+
+
+-- CONSULTA 18
+SELECT	b.fase,
+		COUNT(b.fase) AS qtde_batalhas,
+		MAX(b.duracao_segundos) AS duracao_maxima,
+		MIN(b.duracao_segundos) AS duracao_minima
+
+FROM batalha b
+WHERE b.situacao = 'CONCLUIDA'
+GROUP BY b.fase
+HAVING COUNT(b.fase) > 200;
+
+
+-- ---------- PARTE D --------- --
