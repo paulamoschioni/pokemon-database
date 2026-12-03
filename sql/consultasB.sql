@@ -191,3 +191,38 @@ HAVING COUNT(b.fase) > 200;
 
 
 -- ---------- PARTE D --------- --
+-- CONSULTA 19 
+SELECT	e.nome AS especie,
+		r.nome AS regiao
+
+FROM especie AS e, regiao AS r
+WHERE e.raridade = 'RARA' 
+  AND e.id_regiao = r.id_regiao
+ORDER BY r.nome, e.nome;
+
+-- CONSULTA 20
+SELECT	g.nome AS golpe,
+		e.nome AS nome_tipo,
+		g.categoria,
+		g.poder
+
+FROM golpe g
+JOIN tipo e ON g.id_tipo = e.id_tipo
+WHERE g.poder >= 140
+ORDER BY g.poder DESC;
+
+
+-- CONSULTA 21
+
+
+
+-- CONSULTA 23
+SELECT	t.id_treinador,
+		t.nome AS treinador,
+		COUNT(i.id_treinador) AS qtde_inscricoes
+
+FROM treinador t
+LEFT JOIN inscricao i ON i.id_treinador = t.id_treinador
+WHERE t.id_regiao = 8
+GROUP BY t.id_treinador, t.nome;
+
