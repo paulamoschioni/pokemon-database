@@ -310,3 +310,25 @@ ORDER BY p.nivel DESC;
 
 
 -- --------- PARTE E ---------- -- 
+-- CONSULTA 29
+SELECT	g.nome AS golpe,
+		g.poder
+
+FROM golpe g
+WHERE g.poder > (SELECT g2.poder
+				 FROM golpe g2
+				 WHERE g2.nome = 'Brasas');
+
+
+-- CONSULTA 30
+SELECT	b.id_batalha AS identificador,
+		b.fase 
+
+FROM batalha b
+WHERE b.duracao_segundos > (SELECT AVG(b2.duracao_segundos)
+							FROM batalha b2
+							)
+  AND b.situacao = 'CONCLUIDA';
+
+
+-- CONSULTA 31
