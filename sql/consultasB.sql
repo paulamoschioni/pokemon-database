@@ -213,7 +213,25 @@ ORDER BY g.poder DESC;
 
 
 -- CONSULTA 21
+SELECT nome AS tipo,           
+       COUNT(*) AS qtde_especies  
 
+FROM tipo
+NATURAL JOIN especie_tipo                   
+GROUP BY nome                               
+ORDER BY qtde_especies DESC;                
+
+
+-- CONSULTA 22
+SET search_path TO liga_pokemon;
+
+SELECT r.nome AS regiao,          
+       COUNT(*) AS qtde_especies   
+
+FROM especie e
+INNER JOIN regiao r ON e.id_regiao = r.id_regiao    
+GROUP BY r.nome                         
+ORDER BY qtde_especies DESC;            
 
 
 -- CONSULTA 23
@@ -225,4 +243,17 @@ FROM treinador t
 LEFT JOIN inscricao i ON i.id_treinador = t.id_treinador
 WHERE t.id_regiao = 8
 GROUP BY t.id_treinador, t.nome;
+
+
+-- CONSULTA 24
+SELECT  e.nome AS equipe,
+        COUNT(i.id_equipe) AS qtde_inscricoes   
+
+FROM inscricao i
+RIGHT JOIN equipe e ON i.id_equipe = e.id_equipe 
+WHERE e.id_treinador BETWEEN 1 AND 3             
+GROUP BY e.id_equipe, e.nome;
+
+
+-- CONSULTA 25 
 
