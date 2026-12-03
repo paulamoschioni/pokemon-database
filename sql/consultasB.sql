@@ -256,4 +256,57 @@ GROUP BY e.id_equipe, e.nome;
 
 
 -- CONSULTA 25 
+SELECT	b.id_batalha AS batalha,
+		b.fase,
+		tr.nome AS treinador,
+		pb.resultado
 
+FROM torneio t
+JOIN batalha b ON b.id_torneio = t.id_torneio
+JOIN participacao_batalha pb ON pb.id_batalha = b.id_batalha
+JOIN inscricao i ON i.id_inscricao = pb.id_inscricao
+JOIN treinador tr ON tr.id_treinador = i.id_treinador
+WHERE t.nome = 'Torneio da Liga 02'
+  AND b.situacao = 'CONCLUIDA';
+
+
+-- CONSULTA 26
+SELECT	r.nome AS regiao, 
+		COUNT(t.id_regiao) AS qtde_torneios,
+		SUM(t.premiacao) AS soma_premiacoes
+
+FROM torneio t
+JOIN regiao r ON t.id_regiao = r.id_regiao
+GROUP BY t.id_regiao, r.nome
+HAVING SUM(t.premiacao) > 40000
+ORDER BY r.nome;
+
+
+-- CONSULTA 27
+SELECT	g.nome AS golpe,
+		COUNT(e.id_golpe) AS qtde_execucoes,
+		SUM(e.dano) AS dano_total
+
+FROM golpe g
+JOIN evento_batalha e ON e.id_golpe = g.id_golpe
+GROUP BY e.id_golpe, g.nome
+HAVING COUNT(e.id_golpe) >= 900
+ORDER BY qtde_execucoes;
+
+
+-- CONSULTA 28
+SELECT	p.id_pokemon AS pokemon,
+		p.apelido,
+		e.nome AS especie,
+		p.nivel,
+		eq.data_entrada
+
+FROM pokemon p
+JOIN especie e ON e.id_especie = p.id_especie
+JOIN equipe_pokemon eq ON eq.id_pokemon = p.id_pokemon
+JOIN equipe equ ON equ.id_equipe = eq.id_equipe
+WHERE equ.nome = 'Equipe principal 1'
+ORDER BY p.nivel DESC;
+
+
+-- --------- PARTE E ---------- -- 
