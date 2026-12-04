@@ -448,6 +448,60 @@ WHERE g.poder > (SELECT AVG(g2.poder)
 
 
 -- CONSULTA 40
+SELECT	t.nome AS torneio,
+		b.id_batalha AS batalha,
+		b.fase,
+		b.duracao_segundos
+
+FROM torneio t
+JOIN batalha b ON b.id_torneio = t.id_torneio
+WHERE b.duracao_segundos = (SELECT MAX(b2.duracao_segundos)
+							FROM batalha b2
+							WHERE b2.id_torneio = b.id_torneio)
+ORDER BY t.nome;
+
+
+-- CONSULTA 41
+SELECT	p.id_pokemon AS pokemon
+
+FROM treinador t
+JOIN pokemon p ON p.id_treinador = t.id_treinador
+WHERE t.id_treinador BETWEEN 1 AND 5
+  AND p.nivel = (SELECT MIN(p2.nivel)
+  				 FROM pokemon p2
+				 WHERE p2.id_treinador = p.id_treinador);
+
+
+-- CONSULTA 42
+SET search_path TO liga_pokemon;
+
+SELECT  t.nome
+
+FROM tipo t
+WHERE EXISTS (SELECT 1
+              FROM especie_tipo e
+              JOIN especie es ON es.id_especie = e.id_especie
+              WHERE e.id_tipo = t.id_tipo
+                AND es.raridade = 'LENDARIA');
+
+
+
+-- CONSULTA 43
+SET search_path TO liga_pokemon;
+
+SELECT e.id_equipe
+
+FROM equipe e
+WHERE e.id_equipe <= 120
+  AND NOT EXISTS (SELECT 1
+                  FROM inscricao i
+                  WHERE i.id_equipe = e.id_equipe);
+
+
+
+-- CONSULTA 44
+
+
 
 
 
