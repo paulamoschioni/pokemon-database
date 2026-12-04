@@ -356,3 +356,102 @@ WHERE e.id_especie IN (
     						 FROM tipo t
         					 WHERE t.nome = 'Dragao'     
         					 ));
+
+
+-- CONSULTA 33
+SELECT	g.nome AS golpe,
+		g.categoria AS categoria,
+		g.poder AS poderes_nao_usados
+		
+FROM golpe g
+WHERE g.poder NOT IN(SELECT e.id_golpe 
+					 FROM evento_batalha e);
+
+
+-- CONSULTA 34
+SELECT t.nome AS tipo
+
+FROM tipo t
+WHERE t.id_tipo NOT IN (SELECT g.id_tipo
+                        FROM golpe g
+                        WHERE g.categoria = 'STATUS'
+                          AND g.id_tipo IS NOT NULL);
+
+
+
+-- CONSULTA 35
+SELECT	g.nome AS golpe,
+		g.poder,
+
+FROM golpe g
+WHERE g.categoria = 'FISICO'
+  AND g.poder > ANY (SELECT g2.poder
+                     FROM golpe g2
+                     JOIN tipo t ON t.id_tipo = g2.id_tipo
+                     WHERE g2.categoria = 'ESPECIAL'
+                       AND t.nome = 'Fogo');
+
+
+
+-- CONSULTA 36
+SELECT	g.nome AS golpe,
+		g.poder,
+
+FROM golpe g
+WHERE g.categoria = 'FISICO'
+  AND g.poder IN (SELECT g2.poder
+                     FROM golpe g2
+                     JOIN tipo t ON t.id_tipo = g2.id_tipo
+                     WHERE g2.categoria = 'ESPECIAL'
+                       AND t.nome = 'Fogo');
+
+
+
+-- CONSULTA 37
+SELECT	p.id_pokemon AS identificador,
+		p.apelido,
+		t.nome AS treinador,
+		p.nivel
+
+FROM pokemon p
+JOIN treinador t ON t.id_treinador = p.id_treinador
+WHERE p.nivel > ALL(SELECT p2.nivel
+					FROM pokemon p2
+					WHERE p2.id_treinador = 27);
+
+
+
+-- CONSULTA 38
+SELECT  trt.nome,
+        t.cidade
+
+FROM treinador t
+WHERE t.id_treinador IN (SELECT i.id_treinador
+                         FROM inscricao i
+                         WHERE i.id_torneio IN (SELECT t.id_torneio
+                                                 FROM torneio t
+                                                 WHERE t.nome = 'Torneio da Liga 35'));
+
+
+
+-- ---------- PARTE D ---------- -- 
+-- CONSULTA 39 
+SELECT	g.nome AS golpe,
+		g.id_tipo,
+		g.poder
+
+FROM golpe g
+WHERE g.poder > (SELECT AVG(g2.poder)
+				 FROM golpe g2
+				 WHERE g2.id_tipo = g.id_tipo);
+
+
+
+-- CONSULTA 40
+
+
+
+
+
+
+
