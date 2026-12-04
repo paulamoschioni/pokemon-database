@@ -332,3 +332,27 @@ WHERE b.duracao_segundos > (SELECT AVG(b2.duracao_segundos)
 
 
 -- CONSULTA 31
+SELECT	g.nome AS golpe,
+		g.precisao,
+		g.poder
+
+FROM golpe g
+WHERE g.categoria = 'FISICO'
+  AND g.precisao = (SELECT MIN(g2.precisao)
+  					FROM golpe g2
+					WHERE g2.categoria = 'FISICO');
+
+
+-- CONSULTA 32
+SET search_path TO liga_pokemon;
+
+SELECT  e.nome,
+        e.raridade
+FROM especie e
+WHERE e.id_especie IN (
+        SELECT et.id_especie
+        FROM especie_tipo et
+        WHERE et.id_tipo IN (SELECT t.id_tipo
+    						 FROM tipo t
+        					 WHERE t.nome = 'Dragao'     
+        					 ));
