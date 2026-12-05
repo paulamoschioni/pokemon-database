@@ -487,8 +487,6 @@ WHERE EXISTS (SELECT 1
 
 
 -- CONSULTA 43
-SET search_path TO liga_pokemon;
-
 SELECT e.id_equipe
 
 FROM equipe e
@@ -500,8 +498,18 @@ WHERE e.id_equipe <= 120
 
 
 -- CONSULTA 44
+SELECT DISTINCT e.nome     
+
+FROM pokemon p
+JOIN especie e ON p.id_especies = e.id_especies  
+WHERE p.id_treinador = 1                       
+  AND NOT EXISTS (SELECT *
+                  FROM pokemon p2
+                  WHERE p2.id_treinador = 2
+                    AND p2.id_especies = p.id_especies);
 
 
+-- CONSULTA 45
 
 
 
