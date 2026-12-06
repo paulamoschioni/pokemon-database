@@ -510,7 +510,16 @@ WHERE p.id_treinador = 1
 
 
 -- CONSULTA 45
+SELECT r.nome   AS regiao,
+       COUNT(*) AS qtd_especies
 
+FROM especie e
+JOIN regiao r ON r.id_regiao = e.id_regiao
+GROUP BY r.id_regiao, r.nome
+HAVING COUNT(*) >= ALL (SELECT COUNT(*)
+    					FROM especie
+    					GROUP BY id_regiao
+						);
 
 
 
