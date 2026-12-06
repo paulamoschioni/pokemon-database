@@ -523,6 +523,24 @@ HAVING COUNT(*) >= ALL (SELECT COUNT(*)
 
 
 
+-- CONSULTA 46
+SELECT t.nome   AS treinador,
+       COUNT(*) AS vitorias
+	    
+FROM batalha b
+JOIN treinador t ON t.id_treinador = b.id_vencedor
+WHERE b.id_vencedor <> 1
+GROUP BY t.id_treinador, t.nome
+HAVING COUNT(*) >= ALL (SELECT COUNT(*)
+    					FROM batalha
+					    WHERE id_vencedor <> 1
+    					GROUP BY id_vencedor
+						);
+
+
+
+
+
 
 
 
