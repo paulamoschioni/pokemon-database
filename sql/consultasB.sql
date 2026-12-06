@@ -102,7 +102,7 @@ SELECT	COUNT(*) AS qtde_torneios,
 
 FROM torneio t
 WHERE t.data_fim >= '2025-01-01' 
-  AND t.data_fim <'2026-01-01'
+  AND t.data_fim < '2026-01-01';
 
 
 
@@ -143,7 +143,7 @@ SELECT	g.categoria,
 		
 FROM golpe g
 WHERE g.poder > 0
-GROUP BY g.categoria
+GROUP BY g.categoria;
 
 
 -- CONSULTA 15
@@ -162,7 +162,7 @@ SET search_path TO liga_pokemon;
 
 SELECT  b.situacao,                          
         COUNT(*) AS qtde_batalhas,  
-        AVG(b.duracao) AS duracao_media  
+        AVG(b.duracao_segundos) AS duracao_media  
 FROM batalha b
 GROUP BY b.situacao;           
 
@@ -364,7 +364,7 @@ SELECT	g.nome AS golpe,
 		g.poder AS poderes_nao_usados
 		
 FROM golpe g
-WHERE g.poder NOT IN(SELECT e.id_golpe 
+WHERE g.id_golpe NOT IN (SELECT e.id_golpe 
 					 FROM evento_batalha e);
 
 
@@ -381,7 +381,7 @@ WHERE t.id_tipo NOT IN (SELECT g.id_tipo
 
 -- CONSULTA 35
 SELECT	g.nome AS golpe,
-		g.poder,
+		g.poder
 
 FROM golpe g
 WHERE g.categoria = 'FISICO'
@@ -395,7 +395,7 @@ WHERE g.categoria = 'FISICO'
 
 -- CONSULTA 36
 SELECT	g.nome AS golpe,
-		g.poder,
+		g.poder
 
 FROM golpe g
 WHERE g.categoria = 'FISICO'
@@ -422,15 +422,15 @@ WHERE p.nivel > ALL(SELECT p2.nivel
 
 
 -- CONSULTA 38
-SELECT  trt.nome,
+SELECT  t.nome,
         t.cidade
 
 FROM treinador t
 WHERE t.id_treinador IN (SELECT i.id_treinador
                          FROM inscricao i
-                         WHERE i.id_torneio IN (SELECT t.id_torneio
-                                                 FROM torneio t
-                                                 WHERE t.nome = 'Torneio da Liga 35'));
+                         WHERE i.id_torneio IN (SELECT tor.id_torneio
+                                                 FROM torneio tor
+                                                 WHERE tor.nome = 'Torneio da Liga 35'));
 
 
 
@@ -501,12 +501,12 @@ WHERE e.id_equipe <= 120
 SELECT DISTINCT e.nome     
 
 FROM pokemon p
-JOIN especie e ON p.id_especies = e.id_especies  
+JOIN especie e ON p.id_especie = e.id_especie  
 WHERE p.id_treinador = 1                       
   AND NOT EXISTS (SELECT *
                   FROM pokemon p2
                   WHERE p2.id_treinador = 2
-                    AND p2.id_especies = p.id_especies);
+                    AND p2.id_especie = p.id_especie);
 
 
 -- CONSULTA 45
