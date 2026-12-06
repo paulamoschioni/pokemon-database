@@ -617,3 +617,30 @@ WHERE situacao = 'AGENDADA'
       				 FROM torneio
       				 WHERE data_inicio >= DATE '2026-01-01'
  					 );
+
+
+
+-- CONSULTA 50	 
+SELECT	e.id_equipe, 
+		e.nome, 
+		e.id_treinador
+
+FROM equipe e
+WHERE e.id_treinador NOT IN (SELECT p.id_treinador
+    						 FROM pokemon p
+    						 WHERE p.id_treinador IS NOT NULL
+							 );
+
+DELETE FROM equipe
+WHERE id_treinador NOT IN (SELECT id_treinador
+        					FROM pokemon
+    						WHERE id_treinador IS NOT NULL
+							);
+
+SELECT COUNT(*) AS restantes
+
+FROM equipe
+WHERE id_treinador NOT IN (SELECT id_treinador
+    						FROM pokemon
+   							 WHERE id_treinador IS NOT NULL
+							);
