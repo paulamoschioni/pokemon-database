@@ -539,8 +539,23 @@ HAVING COUNT(*) >= ALL (SELECT COUNT(*)
 
 
 
+-- CONSULTA 47
+SELECT COUNT(*) AS qtd_antes
+FROM golpe
+WHERE categoria = 'STATUS'
+  AND precisao < 75;
 
 
+UPDATE golpe
+SET precisao = 100
+WHERE categoria = 'STATUS'
+  AND precisao < 75;
+
+
+SELECT COUNT(*) AS qtd_restante
+FROM golpe
+WHERE categoria = 'STATUS'
+  AND precisao < 75;
 
 
 
