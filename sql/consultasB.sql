@@ -586,3 +586,34 @@ SELECT	t.nome,
 FROM treinador t
 JOIN regiao r ON r.id_regiao = t.id_regiao
 WHERE t.nome = 'Treinador Paldea';
+
+
+-- CONSULTA 49
+SELECT	b.id_batalha, 
+		b.id_torneio, 
+		b.situacao
+
+FROM batalha b
+WHERE b.situacao = 'AGENDADA'
+  AND b.id_torneio IN (SELECT t.id_torneio
+      				   FROM torneio t
+      				   WHERE t.data_inicio >= DATE '2026-01-01'
+  					  );
+
+
+UPDATE batalha
+SET situacao = 'CANCELADA'
+WHERE situacao = 'AGENDADA'
+  AND id_torneio IN (SELECT id_torneio
+      			     FROM torneio
+      				 WHERE data_inicio >= DATE '2026-01-01'
+ 					 );
+
+SELECT COUNT(*) AS agendadas_restantes
+
+FROM batalha
+WHERE situacao = 'AGENDADA'
+  AND id_torneio IN (SELECT id_torneio
+      				 FROM torneio
+      				 WHERE data_inicio >= DATE '2026-01-01'
+ 					 );
