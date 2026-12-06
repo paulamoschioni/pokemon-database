@@ -559,3 +559,30 @@ WHERE categoria = 'STATUS'
 
 
 
+-- CONSULTA 48
+INSERT INTO regiao (nome, clima)
+VALUES ('Paldea', 'Arido')
+RETURNING id_regiao;          
+
+SELECT	id_regiao,
+		nome,	
+		clima
+
+FROM regiao
+WHERE nome = 'Paldea';
+
+INSERT INTO treinador (nome, cidade, data_cadastro, id_regiao)
+VALUES ('Treinador Paldea',
+    	'Mesagoza',
+    	DATE '2026-11-01',
+    	(SELECT id_regiao FROM regiao WHERE nome = 'Paldea')
+		);
+
+SELECT	t.nome, 
+		t.cidade, 
+		t.data_cadastro, 
+		r.nome AS regiao
+
+FROM treinador t
+JOIN regiao r ON r.id_regiao = t.id_regiao
+WHERE t.nome = 'Treinador Paldea';
