@@ -620,7 +620,8 @@ WHERE situacao = 'AGENDADA'
 
 
 
--- CONSULTA 50	 
+-- CONSULTA 50	
+--O DELETE falharia porque, mesmo sem Pokémon, esses treinadores ainda têm equipes cadastradas no nome deles. 
 SELECT	e.id_equipe, 
 		e.nome, 
 		e.id_treinador
